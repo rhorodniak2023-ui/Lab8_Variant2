@@ -1,0 +1,464 @@
+@use "sass:map";
+
+$primary-color: #142b49;
+$secondary-color: #1a5687;
+$text-color: #172842;
+$muted-color: #4d5d75;
+$page-color: #f5f6f8;
+$border-color: #dce3eb;
+$surface-color: #fff;
+$hero-text-color: #dce7f4;
+$gold-color: #f2c77d;
+$focus-color: #1e79b5;
+
+$course-text-color: #13283f;
+$course-page-color: #f4f7fb;
+$course-link-color: #145b8c;
+$course-muted-color: #475d74;
+$course-border-color: #d4dfe9;
+
+$font-size-brand: 1.02rem;
+$font-size-link: 0.9rem;
+$font-size-hero-title: clamp(2rem, 4.55vw, 3.9rem);
+$font-size-news-title: clamp(1.8rem, 3.5vw, 2.85rem);
+$font-size-card-title: 1.02rem;
+$font-size-date: 0.8rem;
+$font-size-footer: 0.86rem;
+$font-size-course-title: clamp(1.8rem, 5vw, 2.65rem);
+$heading-font: Georgia, "Times New Roman", serif;
+
+$breakpoints: (
+  mobile: 576px,
+  tablet: 768px,
+  desktop: 1024px,
+);
+
+@mixin respond-to($breakpoint) {
+  @if map.has-key($breakpoints, $breakpoint) {
+    @media (min-width: map.get($breakpoints, $breakpoint)) {
+      @content;
+    }
+  }
+}
+
+:root {
+  color-scheme: light;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: $course-text-color;
+  background: $course-page-color;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+
+  &:focus-visible {
+    outline: 3px solid #2687c8;
+    outline-offset: 4px;
+  }
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.2;
+}
+
+.page-width {
+  width: min(100% - 2rem, var(--page-max-width, 76rem));
+  margin-inline: auto;
+
+  @include respond-to(mobile) {
+    width: min(100% - 3rem, var(--page-max-width, 76rem));
+  }
+}
+
+.news-page {
+  --columns: 1;
+  --gap: 1rem;
+  --page-max-width: 75rem;
+  min-height: 100vh;
+  background: $page-color;
+  color: $text-color;
+
+  @include respond-to(tablet) {
+    --columns: 2;
+    --gap: 1.15rem;
+  }
+
+  @include respond-to(desktop) {
+    --columns: 4;
+    --gap: 1.25rem;
+  }
+
+  a {
+    text-underline-offset: 0.22em;
+
+    &:focus-visible {
+      outline-color: $focus-color;
+    }
+  }
+
+  p {
+    margin: 0;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 1rem;
+  padding: 0.75rem;
+  transform: translateY(-120%);
+  background: $surface-color;
+
+  &:focus {
+    transform: translateY(0);
+  }
+}
+
+.site-bar-inner,
+.site-nav,
+.news-heading,
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.3rem;
+}
+
+.site-bar-inner,
+.news-heading,
+.footer-inner {
+  justify-content: space-between;
+}
+
+.site-nav a,
+.news-heading a,
+.footer-inner a {
+  color: $secondary-color;
+  font-size: $font-size-link;
+  font-weight: 650;
+}
+
+.site-bar {
+  background: $surface-color;
+  border-bottom: 1px solid $border-color;
+
+  .site-bar-inner {
+    padding-block: 0.9rem;
+  }
+
+  .site-name {
+    border-inline-start: 3px solid #b77928;
+    padding-inline-start: 0.7rem;
+    color: $text-color;
+    font-size: $font-size-brand;
+    font-weight: 750;
+    text-decoration: none;
+  }
+}
+
+#hero_container {
+  padding-top: clamp(1rem, 3vw, 2rem);
+
+  .hero-feature {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 0.85rem;
+    background: $primary-color;
+    color: $surface-color;
+
+    @include respond-to(tablet) {
+      flex-direction: row;
+    }
+
+    @include respond-to(desktop) {
+      min-height: 25rem;
+    }
+  }
+
+  .hero-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 1rem;
+    min-width: 0;
+    padding: clamp(1.35rem, 4.1vw, 3.4rem);
+
+    @include respond-to(tablet) {
+      flex: 1 1 46%;
+    }
+
+    h1 {
+      font-family: $heading-font;
+      font-size: $font-size-hero-title;
+      line-height: 1.05;
+      font-weight: 700;
+      letter-spacing: -0.035em;
+    }
+
+    p {
+      max-width: 31ch;
+      color: $hero-text-color;
+      line-height: 1.55;
+    }
+
+    .hero-action {
+      color: $gold-color;
+      font-weight: 700;
+      transition: color 180ms ease;
+
+      &:is(:hover, :focus-visible) {
+        color: $surface-color;
+      }
+
+      &:focus-visible {
+        outline-color: $gold-color;
+      }
+    }
+  }
+
+  .hero-media {
+    @include respond-to(tablet) {
+      position: relative;
+      flex: 1 1 54%;
+      min-width: 0;
+    }
+
+    .hero-image {
+      aspect-ratio: 16 / 9;
+      height: auto;
+      object-fit: cover;
+      object-position: center;
+
+      @include respond-to(tablet) {
+        position: absolute;
+        inset: 0;
+        height: 100%;
+      }
+    }
+  }
+
+  .hero-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap);
+    margin-top: var(--gap);
+
+    a {
+      display: flex;
+      flex: 0 0 calc((100% - (var(--columns) - 1) * var(--gap)) / var(--columns));
+      min-width: 0;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.7rem;
+      padding: 0.9rem 1rem;
+      border: 1px solid $border-color;
+      border-radius: 0.55rem;
+      background: $surface-color;
+      color: $primary-color;
+      font-size: $font-size-link;
+      font-weight: 700;
+      text-decoration: none;
+      transition: border-color 180ms ease, background-color 180ms ease;
+
+      &:is(:hover, :focus-visible) {
+        border-color: #8caac1;
+        background: #edf4fa;
+
+        .shortcut-arrow {
+          transform: translateX(0.2rem);
+        }
+      }
+    }
+
+    .shortcut-arrow {
+      color: $secondary-color;
+      transition: transform 180ms ease;
+    }
+  }
+}
+
+.main-container {
+  padding-block: clamp(2rem, 4vw, 3.5rem);
+
+  .news-heading {
+    margin-block-end: 1.2rem;
+
+    h2 {
+      font-family: $heading-font;
+      font-size: $font-size-news-title;
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+    }
+  }
+
+  .news-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+    align-items: stretch;
+    gap: var(--gap);
+  }
+}
+
+.news-card {
+  a {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid $border-color;
+    border-radius: 0.7rem;
+    background: $surface-color;
+    text-decoration: none;
+    transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+
+    &:is(:hover, :focus-visible) {
+      transform: translateY(-3px);
+      border-color: #83a6c0;
+      box-shadow: 0 8px 16px #142b491c;
+
+      h3 {
+        color: $secondary-color;
+        text-decoration: underline;
+      }
+    }
+  }
+
+  img {
+    aspect-ratio: 16 / 9;
+    height: auto;
+    object-fit: cover;
+    background: #e6ebf1;
+  }
+
+  .news-card-copy {
+    padding: 0.9rem 1rem 1.1rem;
+
+    time {
+      display: block;
+      margin-block-end: 0.42rem;
+      color: $muted-color;
+      font-size: $font-size-date;
+    }
+
+    h3 {
+      font-size: $font-size-card-title;
+      line-height: 1.3;
+      overflow-wrap: anywhere;
+    }
+  }
+}
+
+.site-footer {
+  border-top: 1px solid $border-color;
+  background: $surface-color;
+
+  .footer-inner {
+    padding-block: 1.05rem;
+    color: $muted-color;
+    font-size: $font-size-footer;
+  }
+}
+
+.course {
+  max-width: 42rem;
+  padding-block: 3rem;
+
+  .course-subject {
+    color: $course-muted-color;
+    font-weight: 600;
+  }
+
+  h1 {
+    font-size: $font-size-course-title;
+  }
+
+  .course-menu {
+    display: grid;
+    gap: 0.75rem;
+    margin-block: 1.5rem 0;
+    padding: 0;
+    list-style: none;
+
+    a {
+      display: block;
+      padding: 1rem 1.2rem;
+      border: 1px solid $course-border-color;
+      border-radius: 0.65rem;
+      background: $surface-color;
+      color: $course-link-color;
+      font-weight: 700;
+
+      &:hover {
+        border-color: #8caac2;
+      }
+
+      span {
+        display: block;
+        margin-top: 0.4rem;
+        color: $course-muted-color;
+        font-weight: 400;
+      }
+    }
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(0.45rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-feature,
+  .news-card {
+    animation: appear 400ms ease-out both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #hero_container {
+    .hero-copy .hero-action,
+    .hero-links a,
+    .hero-links .shortcut-arrow {
+      transition: none;
+    }
+
+    .hero-links a:is(:hover, :focus-visible) .shortcut-arrow {
+      transform: none;
+    }
+  }
+
+  .news-card a {
+    transition: none;
+
+    &:is(:hover, :focus-visible) {
+      transform: none;
+    }
+  }
+}
